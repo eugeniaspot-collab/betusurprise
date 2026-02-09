@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Betu 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Great+Vibes&family=Pacifico&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #fff5f7, #ffe4e1, #f8f0fb);
+            font-family: 'Caveat', cursive;
+            color: #4e342e; text-align: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* --- New & Improved String Lights --- */
+        .light-container {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: 60px; z-index: 9999; pointer-events: none;
+            display: flex; justify-content: space-around;
+            background: rgba(0,0,0,0.02); /* Halka wire look */
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .light {
+            width: 18px; height: 25px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: blinker 1.5s infinite alternate;
+        }
+
+        /* Light hanging wire */
+        .light::before {
+            content: ''; position: absolute; top: -10px; left: 8px;
+            width: 2px; height: 12px; background: #444;
+        }
+
+        /* Colors and Glow */
+        .light:nth-child(4n+1) { background: #ff0077; box-shadow: 0 0 15px #ff0077; animation-delay: 0s; }
+        .light:nth-child(4n+2) { background: #ffeb3b; box-shadow: 0 0 15px #ffeb3b; animation-delay: 0.4s; }
+        .light:nth-child(4n+3) { background: #00f2ff; box-shadow: 0 0 15px #00f2ff; animation-delay: 0.8s; }
+        .light:nth-child(4n+4) { background: #7c4dff; box-shadow: 0 0 15px #7c4dff; animation-delay: 1.2s; }
+
+        @keyframes blinker {
+            from { opacity: 1; transform: scale(1); filter: brightness(1.2); }
+            to { opacity: 0.4; transform: scale(0.9); filter: brightness(0.6); }
+        }
+
+        /* --- Main Content Styling --- */
+        .special-name { color: #d81b60; font-weight: 600; }
+
+        .container {
+            max-width: 600px; margin: 80px auto 40px; padding: 35px 20px;
+            background: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(10px); border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: none; opacity: 0; transition: 2s;
+            position: relative; z-index: 10;
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffe4e1; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10000; transition: 1s;
+        }
+
+        #open-btn { font-size: 6rem; cursor: pointer; background: none; border: none; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #d81b60; margin-bottom: 25px; }
+
+        .photo-frame {
+            background: white; padding: 12px 12px 40px 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin: 45px auto; width: fit-content; opacity: 0; transition: 1.5s;
+        }
+        .betu-photo { width: 240px; height: 280px; object-fit: cover; }
+        .caption { font-family: 'Pacifico', cursive; font-size: 1.4rem; color: #ec407a; margin-top: 15px; }
+
+        .content { font-size: 2.1rem; line-height: 1.5; margin: 30px 0; font-weight: 700; }
+        .word { display: inline-block; opacity: 0; transform: translateY(10px); animation: appear 0.5s forwards; margin-right: 6px; }
+        @keyframes appear { to { opacity: 1; transform: translateY(0); } }
+
+        .bubble {
+            position: fixed; bottom: -100px; pointer-events: none; z-index: 1;
+            font-family: 'Pacifico', cursive; color: rgba(216, 27, 96, 0.3);
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="light-container">
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+    </div>
+
+    <div id="overlay">
+        <button id="open-btn" onclick="startSurprise()">🎁</button>
+        <p style="color: #d81b60; font-size: 1.6rem; font-weight: bold;">Tap karo, Butki! ✨</p>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="main-container">
+        <h1>For My Butki 💖</h1>
+        <div id="text-1" class="content"></div>
+        <div class="photo-frame" id="frame1" style="transform: rotate(-3deg);"><img src="https://i.ibb.co/zHV134Ks/8e50958305fcc82a9d3e1aa8882f9801.jpg" class="betu-photo"><div class="caption">Meri Butki 💗</div></div>
+        <div id="text-2" class="content"></div>
+        <div class="photo-frame" id="frame2" style="transform: rotate(3deg);"><img src="https://i.ibb.co/PsHvLbbG/8cea9dbe688448677b472a8d5e73118d.jpg" class="betu-photo"><div class="caption">Hamesha Khush Raho ✨</div></div>
+        <div id="text-3" class="content"></div>
+        <div class="photo-frame" id="frame3" style="transform: rotate(-2deg);"><img src="https://i.ibb.co/Cs2nXN46/4fd7864c370fb170188887178a39debc.jpg" class="betu-photo"><div class="caption">Best Blessing Ever 🎀</div></div>
+        <div id="text-4" class="content"></div>
+        <div id="final-tag" style="font-size: 2.6rem; color: #d81b60; font-weight: bold; font-family: 'Pacifico'; margin-top: 45px;"></div>
+    </div>
+
+    <script>
+        setInterval(createBubble, 600);
+        const msg1 = `Meri ek chhoti behen hai, bilkul bachchi jaisi—masoom, pyari aur dil se saaf 💕🧿. wo mere liye sirf behen nahi, meri duniya ka ek bahut hi khaas hissa hai aur meri life ki sabse cute blessing bhi 🌸💖`;
+        const msg2 = `Kabhi kabhi main usse lad leta hoon, gussa bhi kar deta hoon 😅, lekin sach ye hai ki main usse jitna daantta hoon usse kahin zyada pyaar karta hoon 🤍. wo bhi mujhse ladti hai, par phir khud hi chup ho jaati hai ye soch ke ki kahin usne apne bhai se theek se baat nahi ki 🥺—aur ye baat mujhe sabse zyada pyaari lagti hai 💞`;
+        const msg3 = `Agar main kisi aur ladki se baat kar loon toh wo thodi jealous ho jaati hai 😒, kuch bol nahi paati, bas chup rehti hai 🤐—aur uski ye khamoshi bhi bahut cute lagti hai 🥰. gussa hokar bhi wo mera khayal rakhti hai 🤗, pyar se mujhe <span class="special-name">Dadduu</span> bulati hai aur main use apni <span class="special-name">Betuu</span> kehta hoon 🫶💫`;
+        const msg4 = `Aaj Valentine’s Day hai ❤️🌹, aur main ye isliye bhej raha hoon kyunki mere liye Valentine sirf couples ka din nahi hota. ye un sab ke liye hota hai jinse hum dil se pyaar karte hain 💌. aur tu meri life ka wahi sabse special insaan hai 💖.`;
+        const finalMsg = `Happy Valentine’s Day meri Betu 💝`;
+
+        function startSurprise() {
+            document.getElementById('bg-music').play();
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                const container = document.getElementById('main-container');
+                container.style.display = 'block';
+                setTimeout(() => container.style.opacity = '1', 100);
+                showText('text-1', msg1, () => {
+                    document.getElementById('frame1').style.opacity = '1';
+                    setTimeout(() => {
+                        showText('text-2', msg2, () => {
+                            document.getElementById('frame2').style.opacity = '1';
+                            setTimeout(() => {
+                                showText('text-3', msg3, () => {
+                                    document.getElementById('frame3').style.opacity = '1';
+                                    setTimeout(() => {
+                                        showText('text-4', msg4, () => {
+                                            showText('final-tag', finalMsg);
+                                        });
+                                    }, 1000);
+                                });
+                            }, 1000);
+                        });
+                    }, 1000);
+                });
+            }, 1000);
+        }
+
+        function showText(id, text, callback) {
+            const el = document.getElementById(id);
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = text;
+            const nodes = Array.from(tempDiv.childNodes);
+            let wordCount = 0;
+            nodes.forEach(node => {
+                if (node.nodeType === 3) { 
+                    node.textContent.split(' ').forEach(word => {
+                        if(word.trim() !== "") {
+                            const span = document.createElement('span');
+                            span.innerHTML = word + ' '; span.className = 'word';
+                            span.style.animationDelay = `${wordCount * 0.15}s`;
+                            el.appendChild(span); wordCount++;
+                        }
+                    });
+                } else { 
+                    const span = document.createElement('span');
+                    span.innerHTML = node.innerHTML + ' ';
+                    span.className = 'word ' + node.className;
+                    span.style.animationDelay = `${wordCount * 0.15}s`;
+                    el.appendChild(span); wordCount++;
+                }
+            });
+            if(callback) setTimeout(callback, (wordCount * 150) + 1200);
+        }
+
+        function createBubble() {
+            const items = ['Dadduu 🧸', 'Betuu 🎀', '💖', '🧿', '✨'];
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.innerHTML = items[Math.floor(Math.random() * items.length)];
+            bubble.style.left = Math.random() * 95 + 'vw';
+            bubble.style.fontSize = (Math.random() * 10 + 20) + 'px';
+            const duration = Math.random() * 5 + 7;
+            bubble.style.animationDuration = duration + 's';
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), duration * 1000);
+        }
+    </script>
+</body>
+</html>
